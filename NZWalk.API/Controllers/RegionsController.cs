@@ -50,7 +50,7 @@ namespace NZWalk.API.Controllers
         public async Task <IActionResult> GetById([FromRoute] Guid id)
         {
             //var region = dbContext.Regions.Find(id);
-            var regionDomain = await dbContext.Regions.FirstOrDefaultAsync(x => x.Id == id);
+            var regionDomain = await regionRepository.GetById(id);
 
             if (regionDomain == null)
             {
