@@ -35,6 +35,23 @@ namespace NZWalk.API.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Difficulties");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("b8bc5e08-d71c-4f41-8f29-ba464130325f"),
+                            Name = "Easy"
+                        },
+                        new
+                        {
+                            Id = new Guid("649dd209-0cb8-41b2-88d7-e460ffe31ce4"),
+                            Name = "Medium"
+                        },
+                        new
+                        {
+                            Id = new Guid("56c0a89c-f72f-40f4-ba03-3325b6655ee0"),
+                            Name = "Hard"
+                        });
                 });
 
             modelBuilder.Entity("NZWalk.API.Models.Domain.Region", b =>
@@ -57,6 +74,49 @@ namespace NZWalk.API.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Regions");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("304c4e1d-a75e-4422-910f-2091970315e3"),
+                            Code = "AKL",
+                            Name = "Auckland",
+                            RegionImageUrl = "Auckland image"
+                        },
+                        new
+                        {
+                            Id = new Guid("8fba4bba-a1ba-4c7e-b55d-d1c4134ae8aa"),
+                            Code = "NTL",
+                            Name = "Northland",
+                            RegionImageUrl = "Northland Image"
+                        },
+                        new
+                        {
+                            Id = new Guid("3dd7a27d-f057-4bfa-b70b-c0a6b139ed9d"),
+                            Code = "BOP",
+                            Name = "Bay Of Plenty"
+                        },
+                        new
+                        {
+                            Id = new Guid("fafacfe7-61e2-42a8-93f2-79283f27495e"),
+                            Code = "WGN",
+                            Name = "Wellington",
+                            RegionImageUrl = "Wellington image"
+                        },
+                        new
+                        {
+                            Id = new Guid("df65e660-314c-4c96-8899-a8650fc2e705"),
+                            Code = "NSN",
+                            Name = "Nelson",
+                            RegionImageUrl = "Nelson image"
+                        },
+                        new
+                        {
+                            Id = new Guid("30ee17fe-e5c0-4804-855e-0cb749d1c09c"),
+                            Code = "STL",
+                            Name = "Southland",
+                            RegionImageUrl = "Southland image"
+                        });
                 });
 
             modelBuilder.Entity("NZWalk.API.Models.Domain.Walk", b =>
