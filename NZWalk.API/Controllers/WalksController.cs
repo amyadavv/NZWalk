@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using NZWalk.API.Models.Domain;
 using NZWalk.API.Models.DTO;
+using NZWalk.API.Repositories;
 
 namespace NZWalk.API.Controllers
 {
@@ -12,17 +13,26 @@ namespace NZWalk.API.Controllers
     public class WalksController : ControllerBase
     {
         private readonly IMapper mapper;
-       
-        public WalksController(IMapper mapper)
+        private readonly IWalkRepository walkRepository;
+
+        public WalksController(IMapper mapper, IWalkRepository walkRepository)
         {
             this.mapper = mapper;
+            this.walkRepository = walkRepository;
         }
 
         // POST: api/walks
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] AddWalkRequestDto addWalkRequestDto)
         {
+            // Map DTO to domain model
             var walkDomainModel = mapper.Map<Walk>(addWalkRequestDto);
+
+            await walkRepository.CreateAsync(walkDomainModel);
+
+            // Map domain model to DTO
+
+            return Ok(mapper.Map<WalkDTO>(walkDomainModel));
         }
     }
 }
