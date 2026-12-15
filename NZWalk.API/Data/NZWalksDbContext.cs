@@ -42,7 +42,6 @@ namespace NZWalk.API.Data
 
             // Seed difficulties to the database 
             modelBuilder.Entity<Difficulty>().HasData(difficulties);
-
             // Seed data for regions 
 
             var regions = new List<Region>()
