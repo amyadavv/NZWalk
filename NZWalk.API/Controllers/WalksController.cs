@@ -34,5 +34,12 @@ namespace NZWalk.API.Controllers
 
             return Ok(mapper.Map<WalkDTO>(walkDomainModel));
         }
+
+        [HttpGet]
+        public async Task<IActionResult> GetAll ()
+        {
+           var walksDomainModel = await walkRepository.GetAllAsync();
+           return Ok(mapper.Map<List<WalkDTO>>(walksDomainModel));
+        }
     }
 }
