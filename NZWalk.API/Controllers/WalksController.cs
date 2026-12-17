@@ -41,5 +41,24 @@ namespace NZWalk.API.Controllers
            var walksDomainModel = await walkRepository.GetAllAsync();
            return Ok(mapper.Map<List<WalkDTO>>(walksDomainModel));
         }
+
+        // Get Walk By Id
+        // GET: api/walks/{id}
+
+        [HttpGet]
+        [Route("{id:Guid}")]
+
+        public async Task<IActionResult> GetById ([FromRoute] Guid id)
+        {
+            var walkDomainModel = await walkRepository.GetByIdAsync(id);
+
+            if(walkDomainModel == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(mapper.Map<WalkDTO>(walkDomainModel));
+        }
+
     }
 }
