@@ -1,4 +1,5 @@
 ﻿using NZWalk.API.Models.Domain;
+using NZWalk.API.Models.DTO;
 
 namespace NZWalk.API.Repositories
 {
@@ -7,5 +8,6 @@ namespace NZWalk.API.Repositories
         Task<Walk> CreateAsync(Walk walk);
         Task<List<Walk>> GetAllAsync();
         Task<Walk?> GetByIdAsync(Guid id);
+        Task<Walk?> UpdateAsync(Guid id, Walk walk); 
     }
 }

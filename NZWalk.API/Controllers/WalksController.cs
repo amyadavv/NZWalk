@@ -60,5 +60,22 @@ namespace NZWalk.API.Controllers
             return Ok(mapper.Map<WalkDTO>(walkDomainModel));
         }
 
+        // Update walk by Id 
+        // PUT: /api/Walks/{id}
+        [HttpPut]
+        [Route("{id:Guid}")]
+        public async Task <IActionResult>  Update ([FromRoute] Guid id, [FromBody] UpdateWalkRequestDto updateWalkRequestDto )
+        {
+            var walkDomainModel = mapper.Map<Walk>(updateWalkRequestDto);
+            walkDomainModel = await walkRepository.UpdateAsync(id, walkDomainModel);
+
+            if(walkDomainModel == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(mapper.Map<WalkDTO>(walkDomainModel));
+        }
+
     }
 }
